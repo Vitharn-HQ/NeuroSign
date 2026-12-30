@@ -37,3 +37,7 @@ Use sample data only. Do not submit credentials, private data or real transactio
 ## Limitations and next work
 
 No production authentication, privacy/security review, real integrations, live hardware, real benchmark, accessibility audit, sustained load test, compliance review, or user acceptance has been established. Original conceptual architecture/marketing and performance figures are not evidence of a working production product. Do not rely on this app for operational, clinical, financial, legal or safety-critical decisions. Existing APIs use mock state; avoid public exposure. 
+
+### Supplemental safety/runtime check
+
+The pre-existing implementation produced randomly selected signs and confidence values including emergency and medical categories, and hard-coded accuracy. Rather than mislead users with a random high-confidence interpretation, recognition, camera upload and accuracy metrics now explicitly return HTTP 503 until a validated model exists. Removed unused OpenCV, MediaPipe, NumPy, torch and torchvision from the demo API requirements; the local demo UI remains. In-process TestClient check returned 200 on root and 503 on metrics, prediction with synthetic pixels, and upload with synthetic bytes. No real camera/image data used.
