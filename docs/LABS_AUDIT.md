@@ -41,3 +41,7 @@ No production authentication, privacy/security review, real integrations, live h
 ### Supplemental safety/runtime check
 
 The pre-existing implementation produced randomly selected signs and confidence values including emergency and medical categories, and hard-coded accuracy. Rather than mislead users with a random high-confidence interpretation, recognition, camera upload and accuracy metrics now explicitly return HTTP 503 until a validated model exists. Removed unused OpenCV, MediaPipe, NumPy, torch and torchvision from the demo API requirements; the local demo UI remains. In-process TestClient check returned 200 on root and 503 on metrics, prediction with synthetic pixels, and upload with synthetic bytes. No real camera/image data used.
+
+### Supplemental Chromium UI smoke
+
+Verified local automatic-JSX esbuild bundle and Tailwind CSS in Chromium through Playwright with all network requests blocked, 390×844 viewport. Fixed narrow-screen overflow via scoped responsive layouts and wrapping; no new clipping or hidden content. Rendered demo notice and content, zero unhandled page errors, no horizontal document overflow, no out-of-viewport offending elements, zero blocked network requests. This is an initial render smoke test, not exhaustive interaction, device or production validation.

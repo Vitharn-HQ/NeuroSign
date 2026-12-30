@@ -38,7 +38,7 @@ function App() {
         animate={{ opacity: 1, y: 0 }}
         className="max-w-7xl mx-auto"
       >
-        <header className="flex items-center justify-between mb-8">
+        <header className="flex flex-wrap gap-4 items-center justify-between mb-8">
           <div className="flex items-center gap-3">
             <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600">
               <Brain className="w-8 h-8 text-white" />
@@ -50,8 +50,7 @@ function App() {
               <p className="text-gray-400 text-sm">AI-Powered Sign Language Recognition</p>
             </div>
           </div>
-          <div className="flex gap-2">
-            {['dashboard', 'history', 'settings'].map(tab => (
+          <div className="flex flex-wrap gap-2 min-w-0">{['dashboard', 'history', 'settings'].map(tab => (
               <motion.button
                 key={tab}
                 whileHover={{ scale: 1.05 }}
@@ -80,7 +79,7 @@ function App() {
             >
               <div className="lg:col-span-2 space-y-6">
                 <div style={glassCard} className="p-6">
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex flex-wrap gap-3 items-center justify-between mb-4">
                     <h2 className="text-xl font-semibold flex items-center gap-2">
                       <Camera className="w-5 h-5 text-cyan-400" />
                       Live Recognition
@@ -138,7 +137,7 @@ function App() {
                         animate={{ opacity: 1, y: 0 }}
                         className="mt-6 p-6 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30"
                       >
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap gap-2 items-center justify-between">
                           <div>
                             <p className="text-gray-400 text-sm mb-1">Detected Sign</p>
                             <p className="text-4xl font-bold text-white">{prediction}</p>
@@ -193,7 +192,7 @@ function App() {
                           key={i}
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
-                          className="p-3 rounded-lg bg-white/5 border border-white/10 flex items-center justify-between"
+                          className="p-3 rounded-lg bg-white/5 border border-white/10 flex flex-wrap gap-2 items-center justify-between"
                         >
                           <span className="font-medium">{item.sign}</span>
                           <div className="text-right">
@@ -257,7 +256,7 @@ function App() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: i * 0.05 }}
-                      className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between"
+                      className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-wrap gap-2 items-center justify-between"
                     >
                       <div>
                         <p className="font-semibold text-lg">{item.sign}</p>
